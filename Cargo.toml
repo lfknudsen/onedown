@@ -1,0 +1,7 @@
+[package]
+name = "onedown"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+fast_html2md = { git = "https://github.com/spider-rs/html2md", branch = "main" }
