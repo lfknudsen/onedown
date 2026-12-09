@@ -22,7 +22,7 @@ fn main() {
                 "--version" => {
                     println!("{VERSION}");
                     exit(0);
-                },
+                }
                 other => {
                     eprintln!("Unrecongised argument '{other}'");
                     exit(1);
@@ -50,6 +50,22 @@ fn main() {
         next += 1;
     }
 
-    let md = html2md::rewrite_html("<h1>Header!!</h1>\n<p>Body text...!</p>", false);
-    println!("{md}");
+    if files.len() == 0 {
+        eprintln!("no file(s) provided");
+        exit(1);
+    }
+
+    for filename in files {
+        let res = std::fs::read_to_string(filename).map(|contents| {
+            let md = html2md::rewrite_html(&String::from(contents), false);
+            println!("{md}");
+        });
+        match res {
+            Err(e) => {
+                eprintln!("{e}");
+                exit(1)
+            }
+            Ok(_) => (),
+        }
+    }
 }
