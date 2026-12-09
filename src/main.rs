@@ -11,7 +11,7 @@ fn main() {
         exit(1);
     }
 
-    let mut files: Vec<String> = vec!();
+    let mut files: Vec<String> = vec![];
     let mut next = 0;
     let mut flags_done = false;
     while args.len() > next {
