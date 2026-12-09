@@ -1,6 +1,7 @@
 # OneDown
 
-Convert HTML to Markdown.
+Although the end-goal is a little more advanced, this programme currently
+converts HTML to Markdown, either by reading files or through standard input.
 
 ## Setup
 
