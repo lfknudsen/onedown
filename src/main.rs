@@ -1,6 +1,6 @@
 extern crate html2md;
 
-use std::{env, process::exit, vec};
+use std::{env, io::stdin, process::exit, vec};
 
 const VERSION: &str = "0.0.1";
 
@@ -51,8 +51,19 @@ fn main() {
     }
 
     if files.len() == 0 {
-        eprintln!("no file(s) provided");
-        exit(1);
+        let input = std::io::read_to_string(stdin());
+        let exit_code = match input {
+            Err(error_message) => {
+                eprintln!("{error_message}");
+                1
+            }
+            Ok(string) => {
+                let md = html2md::rewrite_html(&string, false);
+                println!("{md}");
+                0
+            }
+        };
+        exit(exit_code);
     }
 
     for filename in files {
@@ -60,12 +71,13 @@ fn main() {
             let md = html2md::rewrite_html(&String::from(contents), false);
             println!("{md}");
         });
-        match res {
-            Err(e) => {
-                eprintln!("{e}");
-                exit(1)
+        let exit_code = match res {
+            Err(error_message) => {
+                eprintln!("{error_message}");
+                1
             }
-            Ok(_) => (),
-        }
+            Ok(_) => 0,
+        };
+        exit(exit_code);
     }
 }
