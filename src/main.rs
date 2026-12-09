@@ -11,15 +11,37 @@ Options:
 -h, --help                          Print this help message to the terminal and exit.        
 ";
 
+fn argument_error(mut args: Vec<String>, next: usize, specific: Option<char>) {
+    let msg: String = specific.map_or_else(
+        || format!("Unrecognised argument '{}':", args[next]),
+        |c| format!("Unrecognised argument '{c}' in '{}':", args[next]),
+    );
+    eprintln!("{msg}");
+    let mut length_until = 0;
+    for arg in &args[..next] {
+        length_until += arg.len() + 1;
+    }
+    let underneath = format!(
+        "{}{}",
+        " ".repeat(length_until),
+        "^".repeat(args[next].len())
+    );
+    args[0] = format!("\x1b[93m{}\x1b[0m", args[0]);
+    args[next] = format!("\x1b[91m{}\x1b[0m", args[next]);
+    let joined = &args.join(" ");
+    eprintln!("{joined}\n\x1b[91m{underneath}\x1b[0m");
+    exit(1);
+}
+
 fn main() {
-    let args: Vec<String> = env::args().skip(1).collect();
+    let args: Vec<String> = env::args().collect();
     if args.len() == 0 {
         println!("{HELP}");
         exit(0);
     }
 
     let mut files: Vec<String> = vec![];
-    let mut next = 0;
+    let mut next = 1;
     let mut flags_done = false;
     while args.len() > next {
         if !flags_done && args[next] == "--" {
@@ -34,9 +56,8 @@ fn main() {
                     println!("{HELP}");
                     exit(0);
                 }
-                other => {
-                    eprintln!("Unrecongised argument '{other}'");
-                    exit(1);
+                _ => {
+                    argument_error(args.clone(), next, None);
                 }
             }
         } else if !flags_done && args[next].starts_with("-") {
@@ -53,8 +74,7 @@ fn main() {
                             exit(0);
                         }
                         other => {
-                            eprintln!("Unrecognised argument '{other}' in '{}'", args[next]);
-                            exit(1);
+                            argument_error(args.clone(), next, Some(other));
                         }
                     }
                 }
