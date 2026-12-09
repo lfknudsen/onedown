@@ -4,11 +4,18 @@ use std::{env, io::stdin, process::exit, vec};
 
 const VERSION: &str = "0.0.1";
 
+const HELP: &str = "onedown [OPTIONS] [<path>...]
+
+Options:
+-v, --version                       Print the current version to the terminal and exit.
+-h, --help                          Print this help message to the terminal and exit.        
+";
+
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
     if args.len() == 0 {
-        println!("Usage:\n./onedown <path> [<path>...]");
-        exit(1);
+        println!("{HELP}");
+        exit(0);
     }
 
     let mut files: Vec<String> = vec![];
@@ -23,6 +30,10 @@ fn main() {
                     println!("{VERSION}");
                     exit(0);
                 }
+                "--help" => {
+                    println!("{HELP}");
+                    exit(0);
+                }
                 other => {
                     eprintln!("Unrecongised argument '{other}'");
                     exit(1);
@@ -35,6 +46,10 @@ fn main() {
                     match arg[i] {
                         'v' => {
                             println!("{VERSION}");
+                            exit(0);
+                        }
+                        'h' => {
+                            println!("{HELP}");
                             exit(0);
                         }
                         other => {
