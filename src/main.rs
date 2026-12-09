@@ -6,7 +6,6 @@ const VERSION: &str = "0.0.1";
 
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
-    println!("{args:?}");
     if args.len() == 0 {
         println!("Usage:\n./onedown <path> [<path>...]");
         exit(1);
