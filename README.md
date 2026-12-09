@@ -22,6 +22,8 @@ Options:
 ```
 
 Single-flag arguments can be combined.\
-Any argument following `--` is considered a file path.
+Any argument following `--` is considered a file path.\
+If no arguments are provided, the help message is displayed. In order to read from stdin
+without any flags active, provide just `--`.
 
 If paths are omitted, the programme will read from standard input.
